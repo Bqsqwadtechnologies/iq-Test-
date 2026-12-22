@@ -1,0 +1,20 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Q ring -->
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="7" android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M54,32a20,20 0,1 1,-0.01 0z" />
+    <!-- Q tail -->
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="7" android:strokeLineCap="round"
+        android:pathData="M63,63L74,74" />
+    <!-- neural nodes inside -->
+    <path android:fillColor="#FF00E5FF" android:pathData="M47,47m-3.5,0a3.5,3.5 0,1 1,7 0a3.5,3.5 0,1 1,-7 0" />
+    <path android:fillColor="#FFFFD166" android:pathData="M60,49m-3,0a3,3 0,1 1,6 0a3,3 0,1 1,-6 0" />
+    <path android:fillColor="#FFFF6BD6" android:pathData="M52,60m-3,0a3,3 0,1 1,6 0a3,3 0,1 1,-6 0" />
+    <path android:strokeColor="#CCFFFFFF" android:strokeWidth="1.6"
+        android:pathData="M47,47L60,49L52,60Z" />
+    <!-- spark -->
+    <path android:fillColor="#FFFFD166"
+        android:pathData="M76,30l1.8,4.7l4.7,1.8l-4.7,1.8l-1.8,4.7l-1.8,-4.7l-4.7,-1.8l4.7,-1.8z" />
+</vector>
