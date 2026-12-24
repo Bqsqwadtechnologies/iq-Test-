@@ -25,8 +25,9 @@ CI: `.github/workflows/android.yml` builds both and uploads them as artifacts.
 - [x] All screens (onboarding, home, intro, quiz, analysing, paywall, reveal, result, progress, community, profile, legal)
 - [x] Compiles (assembleDebug)
 - [x] CI workflow, Play Store guide, privacy policy
-- [ ] Release AAB verified locally
-- [ ] Store graphics (512 icon, 1024×500 feature graphic, screenshots)
+- [x] Release AAB builds (bundleRelease)
+- [x] Store icon + feature graphic (store/), phone screenshots (store/screenshots, regenerate with ./gradlew recordRoborazziDebug)
+- [ ] Generate upload keystore, create Play Console app + `result_unlock` product, host privacy policy, confirm support email
 
 ## Ideas for later
 - More questions per test (bigger banks = fresher retests)
