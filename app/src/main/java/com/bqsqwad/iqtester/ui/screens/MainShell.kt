@@ -21,7 +21,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Forum
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Person
-import androidx.compose.material.icons.rounded.ShowChart
+import androidx.compose.material.icons.automirrored.rounded.ShowChart
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -43,7 +43,7 @@ import com.bqsqwad.iqtester.ui.theme.C
 
 private data class Tab(val label: String, val icon: ImageVector)
 private val tabs = listOf(
-    Tab("Home", Icons.Rounded.Home), Tab("Progress", Icons.Rounded.ShowChart),
+    Tab("Home", Icons.Rounded.Home), Tab("Progress", Icons.AutoMirrored.Rounded.ShowChart),
     Tab("Community", Icons.Rounded.Forum), Tab("Profile", Icons.Rounded.Person),
 )
 

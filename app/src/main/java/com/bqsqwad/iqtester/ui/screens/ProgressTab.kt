@@ -20,7 +20,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.Lock
-import androidx.compose.material.icons.rounded.ShowChart
+import androidx.compose.material.icons.automirrored.rounded.ShowChart
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -93,7 +93,7 @@ fun ProgressTab(vm: AppViewModel, onOpenResult: (String) -> Unit, onOpenTest: (S
                 if (series.size < 2) {
                     Box(Modifier.fillMaxWidth().height(140.dp), contentAlignment = Alignment.Center) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Icon(Icons.Rounded.ShowChart, null, tint = C.Faint, modifier = Modifier.size(36.dp))
+                            Icon(Icons.AutoMirrored.Rounded.ShowChart, null, tint = C.Faint, modifier = Modifier.size(36.dp))
                             Text("Take this test twice to see your growth chart.", style = MaterialTheme.typography.bodySmall, color = C.Muted, textAlign = TextAlign.Center)
                         }
                     }

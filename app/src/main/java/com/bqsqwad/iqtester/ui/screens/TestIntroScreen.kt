@@ -17,7 +17,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.HelpOutline
+import androidx.compose.material.icons.automirrored.rounded.HelpOutline
 import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material.icons.rounded.WorkspacePremium
 import androidx.compose.material3.Icon
@@ -63,7 +63,7 @@ fun TestIntroScreen(vm: AppViewModel, id: String, onBack: () -> Unit, onStart: (
                 Text(t.description, style = MaterialTheme.typography.bodyLarge, color = C.Muted, textAlign = TextAlign.Center)
                 Spacer(Modifier.height(24.dp))
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Info(Icons.Rounded.HelpOutline, "${t.questionsPerAttempt}", "Questions", Modifier.weight(1f), c2)
+                    Info(Icons.AutoMirrored.Rounded.HelpOutline, "${t.questionsPerAttempt}", "Questions", Modifier.weight(1f), c2)
                     Info(Icons.Rounded.Timer, "${t.minutes} min", "Time limit", Modifier.weight(1f), c2)
                     Info(Icons.Rounded.WorkspacePremium, if (attempts == 0) "New" else "×$attempts", "Attempts", Modifier.weight(1f), c2)
                 }

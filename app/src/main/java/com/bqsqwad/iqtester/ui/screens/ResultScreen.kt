@@ -38,7 +38,7 @@ import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.LockOpen
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material.icons.rounded.TrendingUp
+import androidx.compose.material.icons.automirrored.rounded.TrendingUp
 import androidx.compose.material.icons.rounded.Verified
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -293,7 +293,7 @@ private fun FullResult(vm: AppViewModel, r: TestResult, t: TestDef, all: List<Te
                 Spacer(Modifier.height(14.dp))
                 GlassCard(Modifier.fillMaxWidth(), brush = Brush.linearGradient(listOf(C.Violet.copy(alpha = 0.35f), C.Cyan.copy(alpha = 0.15f)))) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Rounded.TrendingUp, null, tint = C.Cyan, modifier = Modifier.size(28.dp))
+                        Icon(Icons.AutoMirrored.Rounded.TrendingUp, null, tint = C.Cyan, modifier = Modifier.size(28.dp))
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {
                             Text("Retest after 7 days", style = MaterialTheme.typography.titleSmall, color = C.Text)
