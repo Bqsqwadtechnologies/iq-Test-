@@ -1,0 +1,42 @@
+name: Android build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      HAS_KEYSTORE: ${{ secrets.BQIQ_KEYSTORE_BASE64 != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+      - name: Decode release keystore (optional)
+        if: env.HAS_KEYSTORE == 'true'
+        run: echo "${{ secrets.BQIQ_KEYSTORE_BASE64 }}" | base64 -d > $RUNNER_TEMP/release.jks
+      - name: Build debug APK and release AAB
+        env:
+          BQIQ_KEYSTORE_PATH: ${{ env.HAS_KEYSTORE == 'true' && format('{0}/release.jks', runner.temp) || '' }}
+          BQIQ_KEYSTORE_PASSWORD: ${{ secrets.BQIQ_KEYSTORE_PASSWORD }}
+          BQIQ_KEY_ALIAS: ${{ secrets.BQIQ_KEY_ALIAS }}
+          BQIQ_KEY_PASSWORD: ${{ secrets.BQIQ_KEY_PASSWORD }}
+          BQIQ_SUPABASE_URL: ${{ secrets.BQIQ_SUPABASE_URL }}
+          BQIQ_SUPABASE_ANON_KEY: ${{ secrets.BQIQ_SUPABASE_ANON_KEY }}
+        run: ./gradlew assembleDebug bundleRelease --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bqiq-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bqiq-release-aab
+          path: app/build/outputs/bundle/release/*.aab

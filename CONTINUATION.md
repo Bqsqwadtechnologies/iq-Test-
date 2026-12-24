@@ -4,24 +4,32 @@ Hand-off notes for any developer or AI continuing this project.
 
 ## Product
 - **App:** BQIQ Tester by **BQ Squad Technologies** (package `com.bqsqwad.iqtester`)
-- Native Android, Kotlin + Jetpack Compose (Material 3), minSdk 24, targetSdk 35.
-- 7 tests: Core IQ, Emotional Intelligence, Mindset & Mental Strength, Self-Belief & Capability, Memory & Focus, Critical Thinking, Creativity.
-- Flow: test intro → timed quiz → "analysing" → paywall (Google Play one-time consumable `result_unlock`, $0.49–$0.99) → blinking reveal → result with breakdown, encouraging feedback, improvement plan, share, retake and comments.
-- Feedback is always encouraging (IQ shown on a 100–145 scale, other tests 60–100). Results are labelled "for self-reflection and entertainment, not a clinical assessment" for Google Play policy.
-
-## Status
-See the checklist at the bottom; update it every time you push.
+- Native Android: Kotlin + Jetpack Compose (Material 3), minSdk 24, targetSdk 35, AGP 8.5.2, Kotlin 2.0.20, Gradle 8.9.
+- 7 tests in `data/QuestionBank.kt`; scoring and encouraging copy in `data/Insights.kt`.
+- Flow: test intro → timed quiz → "analysing" → paywall (Google Play consumable `result_unlock`) → blinking reveal → full result (score ring, tier, strengths, 7-day plan, retest, share, comments).
+- Storage: DataStore (JSON) in `data/Repository.kt`. Comments: local, plus optional Supabase (`data/RemoteComments.kt`, `docs/BACKEND.md`).
+- Billing: `billing/BillingManager.kt`. Debug builds show a "Developer unlock" link on the paywall.
+- Feedback is always positive (IQ 100–145, others 60–100) and labelled as not a clinical assessment, for Google Play policy.
 
 ## Build
 ```
-./gradlew assembleDebug        # debug APK (has a debug-only free unlock button)
-./gradlew bundleRelease        # release AAB for Play Console
+./gradlew assembleDebug
+./gradlew bundleRelease
 ```
-GitHub Actions (`.github/workflows/android.yml`) builds both on every push.
+CI: `.github/workflows/android.yml` builds both and uploads them as artifacts.
 
 ## Checklist
-- [x] Project setup, theme, fonts, icon
-- [x] Question bank (7 tests) + scoring + insights
-- [x] Storage, billing, comments (local + optional Supabase)
-- [ ] All screens compiled and verified
-- [ ] CI workflow, Play Store docs, privacy policy
+- [x] Project setup, theme, Poppins fonts, adaptive icon, splash
+- [x] Question bank (7 tests), scoring, insights
+- [x] Storage, Play Billing, comments
+- [x] All screens (onboarding, home, intro, quiz, analysing, paywall, reveal, result, progress, community, profile, legal)
+- [x] Compiles (assembleDebug)
+- [x] CI workflow, Play Store guide, privacy policy
+- [ ] Release AAB verified locally
+- [ ] Store graphics (512 icon, 1024×500 feature graphic, screenshots)
+
+## Ideas for later
+- More questions per test (bigger banks = fresher retests)
+- Daily streaks and reminder notifications
+- Certificate image export for sharing
+- Localisation (French, Yoruba, Hausa, Igbo, Swahili)
