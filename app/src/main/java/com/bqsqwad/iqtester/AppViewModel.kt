@@ -45,7 +45,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     val name = repo.name.stateIn(viewModelScope, SharingStarted.Eagerly, "")
     val results = repo.results.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
     val localComments = repo.localComments.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
-    val price = billing.price
+    val prices = billing.prices
 
     private val _quiz = MutableStateFlow<QuizState?>(null)
     val quiz: StateFlow<QuizState?> = _quiz.asStateFlow()
@@ -60,18 +60,20 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     /** The result currently waiting on the paywall, if any. */
     private var payingFor: String? = null
+    private var payingProduct: String? = null
 
     init {
         viewModelScope.launch {
             billing.events.collect { e ->
                 when (e) {
-                    BillingManager.Event.Unlocked -> {
+                    is BillingManager.Event.Unlocked -> {
                         val id = payingFor
-                        if (id != null) { repo.unlock(id); payingFor = null; _pay.value = PayState.Idle; unlockedEvents.emit(id) }
-                        else repo.addCredit()
+                        if (id != null && payingProduct == e.productId) {
+                            repo.unlock(id); payingFor = null; payingProduct = null; _pay.value = PayState.Idle; unlockedEvents.emit(id)
+                        } else repo.addCredit(e.productId)
                     }
                     BillingManager.Event.Cancelled -> _pay.value = PayState.Idle
-                    BillingManager.Event.Pending -> _pay.value = PayState.Message("Your payment is pending. Your result unlocks as soon as Google Play confirms it.")
+                    BillingManager.Event.Pending -> _pay.value = PayState.Message("Your payment is pending. Your result unlocks as soon as the store confirms it.")
                     is BillingManager.Event.Failed -> _pay.value = PayState.Message(e.message)
                 }
             }
@@ -120,11 +122,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         return r.id
     }
 
-    fun unlock(activity: Activity, resultId: String) = viewModelScope.launch {
-        if (repo.useCredit()) { repo.unlock(resultId); unlockedEvents.emit(resultId); return@launch }
-        payingFor = resultId
+    fun unlock(activity: Activity, resultId: String, testId: String) = viewModelScope.launch {
+        val product = BillingManager.productFor(testId)
+        if (repo.useCredit(product)) { repo.unlock(resultId); unlockedEvents.emit(resultId); return@launch }
+        payingFor = resultId; payingProduct = product
         _pay.value = PayState.Working
-        if (!billing.launch(activity)) payingFor = null
+        if (!billing.launch(activity, product)) { payingFor = null; payingProduct = null }
     }
 
     /** Debug builds only: unlock without paying so the flow can be tested before Play Console setup. */

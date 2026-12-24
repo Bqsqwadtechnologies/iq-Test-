@@ -36,6 +36,9 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.Lightbulb
+import androidx.compose.material.icons.rounded.Groups
+import androidx.compose.material.icons.rounded.Spa
+import androidx.compose.material.icons.rounded.Balance
 import androidx.compose.material.icons.rounded.MilitaryTech
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Psychology
@@ -73,6 +76,9 @@ fun testIcon(key: String): ImageVector = when (key) {
     "military_tech" -> Icons.Rounded.MilitaryTech
     "visibility" -> Icons.Rounded.Visibility
     "lightbulb" -> Icons.Rounded.Lightbulb
+    "groups" -> Icons.Rounded.Groups
+    "spa" -> Icons.Rounded.Spa
+    "balance" -> Icons.Rounded.Balance
     else -> Icons.Rounded.Palette
 }
 

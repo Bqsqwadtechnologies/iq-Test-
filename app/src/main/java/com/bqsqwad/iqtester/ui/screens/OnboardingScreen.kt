@@ -54,7 +54,7 @@ import com.bqsqwad.iqtester.ui.theme.C
 private data class Page(val icon: ImageVector, val c1: Color, val c2: Color, val kicker: String, val title: String, val body: String)
 
 private val pages = listOf(
-    Page(Icons.Rounded.Psychology, C.Violet, C.Cyan, "WELCOME TO BQIQ TESTER", "Discover how brilliant your mind really is", "Seven science-inspired tests for IQ, emotional intelligence, mindset, memory and more."),
+    Page(Icons.Rounded.Psychology, C.Violet, C.Cyan, "WELCOME TO BQIQ TESTER", "Discover how brilliant your mind really is", "Ten science-inspired tests for IQ, emotional intelligence, mindset, leadership, memory and more."),
     Page(Icons.Rounded.Favorite, C.Pink, Color(0xFFFF9A62), "MORE THAN IQ", "Measure the whole you", "Logic, emotions, self-belief, focus and creativity. Every part of your mind gets a score."),
     Page(Icons.Rounded.Insights, C.Mint, C.Cyan, "GROW EVERY DAY", "Get a plan to level up", "Each result comes with your strengths, a personal growth plan and progress tracking for every retest."),
 )

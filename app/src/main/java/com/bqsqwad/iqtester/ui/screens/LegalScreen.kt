@@ -20,9 +20,9 @@ import com.bqsqwad.iqtester.ui.components.TopBar
 import com.bqsqwad.iqtester.ui.theme.C
 
 private val privacy = listOf(
-    "Effective date" to "1 January 2027. This policy explains how BQ Squad Technologies (\"we\") handles information in BQIQ Tester.",
+    "Effective date" to "1 January 2027. This policy explains how BQ Sqwad Technologies (\"we\") handles information in BQIQ Tester.",
     "What we collect" to "Your test answers, scores and display name are stored only on your device. If you post a comment and the community wall is switched on, your display name, comment, star rating, test name and score are sent to our comment server so other users can read them.",
-    "Payments" to "Payments are processed by Google Play. We never see or store your card details. Google shares only the purchase status with the app.",
+    "Payments" to "Payments are processed by the app store you installed from (Google Play or Amazon Appstore). BQ Sqwad Technologies never sees or stores card details; the store shares only the purchase status with the app.",
     "What we don't do" to "We don't sell your data, show third-party ads, or track you across other apps. No account is required.",
     "Your choices" to "You can delete all data on your device at any time from Profile → Delete all my data. To delete a comment already shared with the community, delete it in the app or contact us.",
     "Children" to "BQIQ Tester is not directed at children under 13.",
@@ -31,16 +31,16 @@ private val privacy = listOf(
 private val terms = listOf(
     "Acceptance" to "By using BQIQ Tester you agree to these terms.",
     "Nature of the tests" to "All tests and scores are for self-reflection, education and entertainment. They are not a clinical, medical, psychological or professional assessment and must not be used for diagnosis, hiring or academic decisions.",
-    "Purchases" to "Unlocking a result is a one-time in-app purchase through Google Play. Prices are shown before you pay. Refunds follow Google Play's refund policy.",
+    "Purchases" to "Unlocking a result is a one-time in-app purchase (US$1.00 or the local equivalent per test) through Google Play or Amazon Appstore. Prices are shown before you pay. Refunds follow the store's refund policy.",
     "Community comments" to "Be respectful. Don't post hateful, abusive, illegal or personal information. We may remove any comment at our discretion.",
-    "Intellectual property" to "The app, its design, questions and content are © BQ Squad Technologies. All rights reserved.",
-    "Liability" to "The app is provided \"as is\" without warranties. BQ Squad Technologies is not liable for decisions made based on test results.",
+    "Intellectual property" to "The app, its design, questions and content are © BQ Sqwad Technologies. All rights reserved.",
+    "Liability" to "The app is provided \"as is\" without warranties. BQ Sqwad Technologies is not liable for decisions made based on test results.",
     "Contact" to CONTACT_EMAIL,
 )
 private val about = listOf(
-    "BQIQ Tester" to "A beautifully designed brain-training and self-discovery app with seven assessments: Core IQ, Emotional Intelligence, Mindset & Mental Strength, Self-Belief & Capability, Memory & Focus, Critical Thinking and Creativity.",
+    "BQIQ Tester" to "A beautifully designed brain-training and self-discovery app with ten assessments: Core IQ, Emotional Intelligence, Mindset & Mental Strength, Self-Belief & Capability, Memory & Focus, Critical Thinking, Creativity, Leadership Potential, Stress & Calm and Decision Making.",
     "How scores work" to "IQ estimates are shown on a 100–145 scale and other tests on a 60–100 index, based on your answers in this app. They are designed to motivate growth and are not standardised psychometric scores.",
-    "Built by" to "BQ Squad Technologies.\n© 2026 BQ Squad Technologies. All rights reserved.",
+    "Built by" to "BQ Sqwad Technologies.\n© 2026 BQ Sqwad Technologies. All rights reserved.",
 )
 
 @Composable

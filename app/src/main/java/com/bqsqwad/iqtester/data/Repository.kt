@@ -19,7 +19,7 @@ class Repository(private val context: Context) {
     private val kComments = stringPreferencesKey("comments")
     private val kOnboarded = booleanPreferencesKey("onboarded")
     private val kName = stringPreferencesKey("name")
-    private val kCredits = androidx.datastore.preferences.core.intPreferencesKey("credits")
+    private fun kCredits(product: String) = androidx.datastore.preferences.core.intPreferencesKey("credits_$product")
 
     val remote = RemoteComments()
 
@@ -34,11 +34,10 @@ class Repository(private val context: Context) {
     }
 
     /** Paid unlocks that arrived while no result was waiting (e.g. a delayed payment). */
-    val credits: Flow<Int> = context.store.data.map { it[kCredits] ?: 0 }
-    suspend fun addCredit() = context.store.edit { it[kCredits] = (it[kCredits] ?: 0) + 1 }
-    suspend fun useCredit(): Boolean {
+    suspend fun addCredit(product: String) = context.store.edit { it[kCredits(product)] = (it[kCredits(product)] ?: 0) + 1 }
+    suspend fun useCredit(product: String): Boolean {
         var used = false
-        context.store.edit { val c = it[kCredits] ?: 0; if (c > 0) { it[kCredits] = c - 1; used = true } }
+        context.store.edit { val k = kCredits(product); val c = it[k] ?: 0; if (c > 0) { it[k] = c - 1; used = true } }
         return used
     }
 

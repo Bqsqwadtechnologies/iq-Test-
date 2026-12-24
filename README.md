@@ -1,8 +1,8 @@
 # BQIQ Tester
 
-**by BQ Squad Technologies**
+**by BQ Sqwad Technologies**
 
-BQIQ Tester is a native Android app (Kotlin + Jetpack Compose) for testing and growing your mind. It has seven assessments, a pay-to-unlock result reveal through Google Play, encouraging feedback with a personal growth plan, progress tracking and a community comment wall.
+BQIQ Tester is a native Android app (Kotlin + Jetpack Compose) for testing and growing your mind. It has ten assessments, a pay-to-unlock result reveal through Google Play, encouraging feedback with a personal growth plan, progress tracking and a community comment wall.
 
 Package: `com.bqsqwad.iqtester` · minSdk 24 · targetSdk 35
 
@@ -26,15 +26,15 @@ Package: `com.bqsqwad.iqtester` · minSdk 24 · targetSdk 35
 - Comments with star ratings on every result + Community tab (saved on device; shared online when Supabase is configured)
 - Progress tab with growth chart per test and full history
 - Share result, rate app, contact, privacy policy, terms, about, delete-all-data
-- © BQ Squad Technologies on every main screen
+- © BQ Sqwad Technologies on every main screen
 
 ## Build
 ```bash
-./gradlew assembleDebug      # app/build/outputs/apk/debug/ (includes a debug-only free unlock)
-./gradlew bundleRelease      # app/build/outputs/bundle/release/ (upload to Play Console)
+./gradlew assembleGoogleDebug   # test build with a debug-only free unlock
+./gradlew bundleGoogleRelease assembleAmazonRelease   # store builds (use the Release workflow for signed files)
 ```
 GitHub Actions builds both on every push. Download them from the run's **Artifacts**.
 
 See `docs/PLAY_STORE.md` for Play Console setup (in-app product, listing, data safety), `docs/BACKEND.md` for online comments, and `CONTINUATION.md` for hand-off notes.
 
-© 2026 BQ Squad Technologies. All rights reserved.
+© 2026 BQ Sqwad Technologies. All rights reserved.

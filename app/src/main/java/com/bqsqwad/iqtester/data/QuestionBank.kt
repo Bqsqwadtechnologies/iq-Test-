@@ -163,6 +163,53 @@ object QuestionBank {
         mc("cr9", "Lateral thinking", "What gets wetter the more it dries?", "A towel", "A sponge", "Rain", "Ice", why = "A towel gets wet while it dries you."),
     )
 
+    val leadership = listOf(
+        lk("ld1", "Vision", "I can clearly describe where I want my team, family or project to be in a year."),
+        lk("ld2", "Influence", "People often come to me for advice or direction."),
+        lk("ld3", "Responsibility", "When something goes wrong in my group, I look for someone else to blame.", reverse = true),
+        lk("ld4", "Influence", "I can persuade others without forcing or pressuring them."),
+        lk("ld5", "Responsibility", "I keep my promises, even small ones."),
+        lk("ld6", "Vision", "I get excited by big goals that others think are impossible."),
+        lk("ld7", "Influence", "I find it hard to speak up when a group is going in the wrong direction.", reverse = true),
+        lk("ld8", "Responsibility", "I make decisions even when I don't have all the information."),
+        lk("ld9", "Influence", "I celebrate other people's success as much as my own."),
+        lk("ld10", "Vision", "I break big goals into clear steps that others can follow."),
+    )
+
+    val stress = listOf(
+        lk("st1", "Calm", "I stay calm when plans change at the last minute."),
+        lk("st2", "Calm", "Small problems can ruin my whole day.", reverse = true),
+        lk("st3", "Recovery", "After a stressful day, I know how to relax and recharge."),
+        lk("st4", "Control", "I worry a lot about things I cannot control.", reverse = true),
+        lk("st5", "Control", "I focus on the next step I can take instead of the whole problem."),
+        lk("st6", "Recovery", "I sleep well even when life is busy."),
+        lk("st7", "Calm", "Under pressure, I can still think clearly."),
+        lk("st8", "Control", "I say no when I already have too much on my plate."),
+        lk("st9", "Recovery", "I take short breaks during the day to clear my head."),
+        lk("st10", "Calm", "When someone is rude to me, I react before I think.", reverse = true),
+    )
+
+    val decisions = listOf(
+        sc("dm1", "Judgement", "You have two job offers: one pays 20% more, the other teaches skills you'll need for your dream career. What do you do?",
+            "List what each offer gives you in 5 years, then choose" to 3, "Take the higher pay immediately" to 1, "Ask friends to choose for you" to 0, "Turn both down and wait" to 0),
+        sc("dm2", "Risk", "A friend offers you a business deal that promises to double your money in 30 days. What do you do?",
+            "Ask for details, verify them and invest only what you can afford to lose" to 3, "Invest all your savings quickly before the chance is gone" to 0, "Borrow money to invest more" to 0, "Refuse without listening" to 1),
+        sc("dm3", "Judgement", "You need to buy a phone. What is the smartest first step?",
+            "Decide what you need it for and set a budget" to 3, "Buy the newest model" to 1, "Buy whatever is on sale today" to 0, "Copy what your friend has" to 1),
+        sc("dm4", "Speed", "A decision must be made today but you only have 70% of the information. What do you do?",
+            "Decide with what you have and adjust later if needed" to 3, "Delay until you know everything" to 1, "Flip a coin" to 0, "Let the deadline pass" to 0),
+        sc("dm5", "Risk", "You made a decision that turned out badly. What is the best next move?",
+            "Own it, learn what went wrong and correct course" to 3, "Hide it and hope nobody notices" to 0, "Blame the information you had" to 1, "Avoid making decisions for a while" to 0),
+        sc("dm6", "Judgement", "Two team members disagree strongly about a plan. You have to decide. What do you do?",
+            "Hear both sides, compare them against the goal, then explain your decision" to 3, "Choose the louder person's plan" to 0, "Choose the plan of the person you like more" to 0, "Tell them to sort it out themselves" to 1),
+        sc("dm7", "Speed", "You keep changing your mind about a small choice (like what to eat). What helps most?",
+            "Set a quick time limit and pick the first good option" to 3, "Research every option online" to 1, "Ask everyone around you" to 1, "Skip the meal" to 0),
+        sc("dm8", "Risk", "You're offered a big opportunity in a new city. You feel scared. What do you do?",
+            "Weigh the facts, talk to people who've done it, then decide" to 3, "Say no because change is scary" to 0, "Say yes without thinking" to 1, "Wait for a sign" to 0),
+        sc("dm9", "Judgement", "A salesperson says an offer ends in 10 minutes. What do you do?",
+            "Treat urgency as a pressure tactic and only buy if you'd buy anyway" to 3, "Buy now to avoid missing out" to 0, "Buy two in case" to 0, "Argue with the salesperson" to 1),
+    )
+
     val tests: List<TestDef> = listOf(
         TestDef("iq", "Core IQ Test", "Logic • Numbers • Patterns", "15 timed questions across five areas: numerical, verbal, logic, pattern and spatial reasoning. Your IQ estimate comes with a breakdown of your strongest areas.", "psychology", 0xFF7C4DFF, 0xFF00D1FF, 15, 15, ScoreKind.IQ, "IQ", iq),
         TestDef("eq", "Emotional Intelligence", "Empathy • Self-control", "12 real-life scenarios that show how you read, manage and respond to emotions in yourself and others.", "favorite", 0xFFFF4D8D, 0xFFFF9A62, 10, 12, ScoreKind.INDEX, "EQ", eq),
@@ -171,6 +218,9 @@ object QuestionBank {
         TestDef("memory", "Memory & Focus", "Short-term memory • Attention", "Memorise what flashes on screen, then answer. 8 rounds that measure working memory and attention to detail.", "visibility", 0xFF3D8BFF, 0xFF9B5CFF, 6, 8, ScoreKind.INDEX, "Memory", memory),
         TestDef("critical", "Critical Thinking", "Deduction • Fallacies • Odds", "10 questions that test how well you spot faulty arguments, weigh evidence and reason about probability.", "lightbulb", 0xFF00B8FF, 0xFF00E58F, 10, 10, ScoreKind.INDEX, "Critical", critical),
         TestDef("creativity", "Creativity & Problem Solving", "Lateral thinking", "8 brain-benders that reward thinking outside the box.", "palette", 0xFFE040FB, 0xFF7C4DFF, 8, 8, ScoreKind.INDEX, "Creativity", creativity),
+        TestDef("leadership", "Leadership Potential", "Vision • Influence • Responsibility", "10 statements that reveal how naturally you lead, inspire and take responsibility.", "groups", 0xFFFFC14D, 0xFF00C9A7, 6, 10, ScoreKind.INDEX, "Leadership", leadership, shuffleOptions = false),
+        TestDef("stress", "Stress & Calm", "Calm • Control • Recovery", "10 statements that show how well you stay calm, take control and recharge under pressure.", "spa", 0xFF4ADEDE, 0xFF3D8BFF, 6, 10, ScoreKind.INDEX, "Calm", stress, shuffleOptions = false),
+        TestDef("decisions", "Decision Making", "Judgement • Risk • Speed", "8 real-life choices that measure how wisely and confidently you make decisions.", "balance", 0xFFFF7A59, 0xFFE040FB, 8, 8, ScoreKind.INDEX, "Decision", decisions),
     )
 
     fun test(id: String): TestDef = tests.first { it.id == id }

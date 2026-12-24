@@ -83,7 +83,7 @@ fun HomeTab(vm: AppViewModel, onOpenTest: (String) -> Unit, onOpenResult: (Strin
             Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 StatTile(bestIq?.toString() ?: "—", "Best IQ", Modifier.weight(1f), C.Cyan)
                 StatTile(results.size.toString(), "Tests taken", Modifier.weight(1f), C.Pink)
-                StatTile(results.map { it.testId }.distinct().size.toString() + "/7", "Areas tested", Modifier.weight(1f), C.Gold)
+                StatTile(results.map { it.testId }.distinct().size.toString() + "/" + com.bqsqwad.iqtester.data.QuestionBank.tests.size, "Areas tested", Modifier.weight(1f), C.Gold)
             }
         }
         item { DailyChallenge(day) }
@@ -221,6 +221,6 @@ private fun TestRow(t: TestDef, attempts: Int, onClick: () -> Unit) {
 fun Footer() {
     Column(Modifier.fillMaxWidth().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Text("BQIQ Tester", style = MaterialTheme.typography.titleSmall, color = C.Muted)
-        Text("© ${Calendar.getInstance().get(Calendar.YEAR)} BQ Squad Technologies. All rights reserved.", style = MaterialTheme.typography.bodySmall, color = C.Faint)
+        Text("© ${Calendar.getInstance().get(Calendar.YEAR)} BQ Sqwad Technologies. All rights reserved.", style = MaterialTheme.typography.bodySmall, color = C.Faint)
     }
 }

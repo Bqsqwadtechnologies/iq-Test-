@@ -1,0 +1,1 @@
+Place AppstoreAuthenticationKey.pem here (download it from the Amazon Developer Console → your app → Upload Your App File → App Authentication). The release workflow writes it from the BQIQ_AMAZON_KEY_PEM secret.

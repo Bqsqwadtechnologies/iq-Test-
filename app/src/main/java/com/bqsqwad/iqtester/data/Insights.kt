@@ -29,6 +29,9 @@ object Insights {
             "selfbelief" -> "You carry the belief that turns big dreams into real results."
             "memory" -> "Your memory and focus give you a real edge in learning anything new."
             "critical" -> "You see through weak arguments that fool most people."
+            "leadership" -> "You have the heart of a leader. People are ready to follow someone like you."
+            "stress" -> "You have a calm strength that helps you and everyone around you."
+            "decisions" -> "You make choices with the wisdom of someone far beyond their years."
             else -> "Your creative mind finds doors where others only see walls."
         }
         val push = if (ratio >= 0.85f) " Keep challenging yourself; the best is still ahead."
@@ -37,6 +40,27 @@ object Insights {
     }
 
     private val tipsByTest = mapOf(
+        "leadership" to listOf(
+            "Volunteer to lead one small task this week, like planning a meeting or an outing.",
+            "Ask one person each day: \"How can I help you succeed?\"",
+            "Write your one-year vision in three sentences and read it every morning.",
+            "Give credit publicly and give feedback privately.",
+            "Read one biography of a leader you admire.",
+        ),
+        "stress" to listOf(
+            "Try box breathing: in for 4, hold for 4, out for 4, hold for 4. Repeat 4 times.",
+            "Write down what's worrying you and circle only what you can control.",
+            "Take a 10-minute walk outside every day.",
+            "Put your phone away 30 minutes before bed.",
+            "Plan tomorrow's top 3 tasks tonight so your mind can rest.",
+        ),
+        "decisions" to listOf(
+            "For big choices, ask: \"How will I feel about this in 10 days, 10 months and 10 years?\"",
+            "Write a quick pros-and-cons list before any decision that costs money.",
+            "Sleep on decisions made under pressure or strong emotion.",
+            "Review one past decision each week: what did it teach you?",
+            "Give small decisions a 2-minute limit to save energy for the big ones.",
+        ),
         "iq" to listOf(
             "Read for 20 minutes every day: books, long articles, anything that makes you think.",
             "Solve one logic puzzle daily (Sudoku, KenKen or chess puzzles).",

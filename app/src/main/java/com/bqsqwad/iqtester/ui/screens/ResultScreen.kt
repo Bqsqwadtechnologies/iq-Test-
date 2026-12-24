@@ -106,7 +106,8 @@ fun ResultScreen(vm: AppViewModel, resultId: String, onBack: () -> Unit, onRetak
 
 @Composable
 private fun Paywall(vm: AppViewModel, r: TestResult, t: TestDef, onBack: () -> Unit, onLegal: (String) -> Unit) {
-    val price by vm.price.collectAsState()
+    val prices by vm.prices.collectAsState()
+    val price = prices[com.bqsqwad.iqtester.billing.BillingManager.productFor(t.id)]
     val pay by vm.pay.collectAsState()
     val activity = LocalContext.current as? Activity
     val inf = rememberInfiniteTransition(label = "lock")
@@ -158,12 +159,12 @@ private fun Paywall(vm: AppViewModel, r: TestResult, t: TestDef, onBack: () -> U
                 "Unlock my result" + (price?.let { " · $it" } ?: ""), Modifier.fillMaxWidth(),
                 brush = C.GoldBrush, textColor = Color(0xFF3B2200), icon = Icons.Rounded.LockOpen,
                 loading = pay is PayState.Working,
-            ) { activity?.let { vm.unlock(it, r.id) } }
+            ) { activity?.let { vm.unlock(it, r.id, t.id) } }
             Spacer(Modifier.height(10.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Rounded.Verified, null, tint = C.Mint, modifier = Modifier.size(14.dp))
                 Spacer(Modifier.width(6.dp))
-                Text("One-time payment · Secured by Google Play", style = MaterialTheme.typography.bodySmall, color = C.Muted)
+                Text("One-time payment · Secured by ${com.bqsqwad.iqtester.BuildConfig.STORE_NAME}", style = MaterialTheme.typography.bodySmall, color = C.Muted)
             }
             Text("Terms apply", style = MaterialTheme.typography.bodySmall, color = C.Faint, modifier = Modifier.align(Alignment.CenterHorizontally).padding(top = 4.dp).clickableNoRipple { onLegal("terms") })
             if (BuildConfig.DEBUG) {
@@ -209,7 +210,7 @@ private fun FullResult(vm: AppViewModel, r: TestResult, t: TestDef, all: List<Te
         Column(Modifier.fillMaxSize()) {
             TopBar(t.title, onBack) {
                 Box(Modifier.size(44.dp).clip(CircleShape).background(Color(0x14FFFFFF)).border(1.dp, C.Stroke, CircleShape).clickableNoRipple {
-                    val text = "I scored $scoreText (${tier.title}) on the ${t.title} in BQIQ Tester by BQ Squad Technologies! 🧠 Can you beat me?\nhttps://play.google.com/store/apps/details?id=com.bqsqwad.iqtester"
+                    val text = "I scored $scoreText (${tier.title}) on the ${t.title} in BQIQ Tester by BQ Sqwad Technologies! 🧠 Can you beat me?\n${com.bqsqwad.iqtester.BuildConfig.STORE_URL}"
                     ctx.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), "Share your result"))
                 }, contentAlignment = Alignment.Center) { Icon(Icons.Rounded.Share, "Share", tint = C.Text) }
             }

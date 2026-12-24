@@ -17,7 +17,7 @@ import com.android.billingclient.api.QueryPurchasesParams
 import com.android.billingclient.api.consumePurchase
 import com.android.billingclient.api.queryProductDetails
 import com.android.billingclient.api.queryPurchasesAsync
-import com.bqsqwad.iqtester.BuildConfig
+import com.bqsqwad.iqtester.data.QuestionBank
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -28,28 +28,34 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
 /**
- * Google Play Billing for the one-time "unlock result" purchase.
- * The product is a consumable in-app product (ID [BuildConfig.UNLOCK_PRODUCT_ID]) so
- * each result can be unlocked with its own small payment (for example $0.99 or $0.49).
+ * Google Play Billing. Every test has its own consumable in-app product, "unlock_<testId>"
+ * (for example unlock_iq, unlock_eq), priced at US$1.00 in Play Console, so each result
+ * is unlocked with its own small payment. See [productFor] and docs/PLAY_STORE.md.
  */
 class BillingManager(context: Context) : PurchasesUpdatedListener {
 
     sealed interface Event {
-        data object Unlocked : Event
+        data class Unlocked(val productId: String) : Event
         data class Failed(val message: String) : Event
         data object Pending : Event
         data object Cancelled : Event
     }
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
-    private val _price = MutableStateFlow<String?>(null)
-    val price: StateFlow<String?> = _price
+    companion object {
+        fun productFor(testId: String) = "unlock_$testId"
+        val allProducts: List<String> get() = QuestionBank.tests.map { productFor(it.id) }
+    }
+
+    private val _prices = MutableStateFlow<Map<String, String>>(emptyMap())
+    /** Localised price per product ID, once loaded from Google Play. */
+    val prices: StateFlow<Map<String, String>> = _prices
     private val _ready = MutableStateFlow(false)
     val ready: StateFlow<Boolean> = _ready
     private val _events = MutableSharedFlow<Event>(extraBufferCapacity = 4)
     val events: SharedFlow<Event> = _events
 
-    private var details: ProductDetails? = null
+    private var details: Map<String, ProductDetails> = emptyMap()
 
     private val client = BillingClient.newBuilder(context)
         .setListener(this)
@@ -71,15 +77,15 @@ class BillingManager(context: Context) : PurchasesUpdatedListener {
 
     private suspend fun loadProduct() {
         val params = QueryProductDetailsParams.newBuilder().setProductList(
-            listOf(
+            allProducts.map {
                 QueryProductDetailsParams.Product.newBuilder()
-                    .setProductId(BuildConfig.UNLOCK_PRODUCT_ID)
+                    .setProductId(it)
                     .setProductType(BillingClient.ProductType.INAPP).build()
-            )
+            }
         ).build()
         val res = client.queryProductDetails(params)
-        details = res.productDetailsList?.firstOrNull()
-        _price.value = details?.oneTimePurchaseOfferDetails?.formattedPrice
+        details = res.productDetailsList.orEmpty().associateBy { it.productId }
+        _prices.value = details.mapNotNull { (id, d) -> d.oneTimePurchaseOfferDetails?.formattedPrice?.let { id to it } }.toMap()
     }
 
     /** Consumes purchases that completed while the app was closed (e.g. pending payments). */
@@ -90,8 +96,8 @@ class BillingManager(context: Context) : PurchasesUpdatedListener {
         res.purchasesList.filter { it.purchaseState == Purchase.PurchaseState.PURCHASED }.forEach { handle(it) }
     }
 
-    fun launch(activity: Activity): Boolean {
-        val d = details
+    fun launch(activity: Activity, productId: String): Boolean {
+        val d = details[productId]
         if (!client.isReady || d == null) {
             _events.tryEmit(Event.Failed("Google Play payments aren't available right now. Check your connection and that the app was installed from Google Play."))
             connect(); return false
@@ -116,11 +122,12 @@ class BillingManager(context: Context) : PurchasesUpdatedListener {
         when (p.purchaseState) {
             Purchase.PurchaseState.PURCHASED -> {
                 val consumed = client.consumePurchase(ConsumeParams.newBuilder().setPurchaseToken(p.purchaseToken).build())
+                val product = p.products.firstOrNull() ?: return
                 if (consumed.billingResult.responseCode == BillingClient.BillingResponseCode.OK) {
-                    _events.emit(Event.Unlocked)
+                    _events.emit(Event.Unlocked(product))
                 } else if (!p.isAcknowledged) {
                     client.acknowledgePurchase(AcknowledgePurchaseParams.newBuilder().setPurchaseToken(p.purchaseToken).build()) {}
-                    _events.emit(Event.Unlocked)
+                    _events.emit(Event.Unlocked(product))
                 }
             }
             Purchase.PurchaseState.PENDING -> _events.emit(Event.Pending)

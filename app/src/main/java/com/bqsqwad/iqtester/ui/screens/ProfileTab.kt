@@ -54,8 +54,8 @@ import com.bqsqwad.iqtester.ui.components.GlassCard
 import com.bqsqwad.iqtester.ui.components.StatTile
 import com.bqsqwad.iqtester.ui.theme.C
 
-const val CONTACT_EMAIL = "support@bqsquadtechnologies.com"
-const val PLAY_URL = "https://play.google.com/store/apps/details?id=com.bqsqwad.iqtester"
+const val CONTACT_EMAIL = "bqsqwadtechnologies@bqsqwad.com"
+val PLAY_URL: String get() = com.bqsqwad.iqtester.BuildConfig.STORE_URL
 
 @Composable
 fun ProfileTab(vm: AppViewModel, onLegal: (String) -> Unit) {

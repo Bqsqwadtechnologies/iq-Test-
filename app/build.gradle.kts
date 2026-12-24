@@ -22,14 +22,26 @@ android {
         applicationId = "com.bqsqwad.iqtester"
         minSdk = 24
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = cfg("BQIQ_VERSION_CODE").toIntOrNull() ?: 1
+        versionName = cfg("BQIQ_VERSION_NAME").ifEmpty { "1.0.0" }
         vectorDrawables { useSupportLibrary = true }
         // Optional community comments backend (Supabase). Empty = comments stay on-device.
         buildConfigField("String", "SUPABASE_URL", "\"${cfg("BQIQ_SUPABASE_URL")}\"")
         buildConfigField("String", "SUPABASE_ANON_KEY", "\"${cfg("BQIQ_SUPABASE_ANON_KEY")}\"")
-        // Google Play in-app product ID for unlocking a result (one-time consumable).
-        buildConfigField("String", "UNLOCK_PRODUCT_ID", "\"result_unlock\"")
+    }
+
+    flavorDimensions += "store"
+    productFlavors {
+        create("google") {
+            dimension = "store"
+            buildConfigField("String", "STORE_NAME", "\"Google Play\"")
+            buildConfigField("String", "STORE_URL", "\"https://play.google.com/store/apps/details?id=com.bqsqwad.iqtester\"")
+        }
+        create("amazon") {
+            dimension = "store"
+            buildConfigField("String", "STORE_NAME", "\"Amazon Appstore\"")
+            buildConfigField("String", "STORE_URL", "\"https://www.amazon.com/gp/mas/dl/android?p=com.bqsqwad.iqtester\"")
+        }
     }
 
     signingConfigs {
@@ -79,7 +91,8 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material-icons-extended")
     implementation("androidx.datastore:datastore-preferences:1.1.1")
-    implementation("com.android.billingclient:billing-ktx:7.1.1")
+    "googleImplementation"("com.android.billingclient:billing-ktx:7.1.1")
+    "amazonImplementation"("com.amazon.device:amazon-appstore-sdk:3.0.5")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
     debugImplementation("androidx.compose.ui:ui-tooling")
     testImplementation("junit:junit:4.13.2")

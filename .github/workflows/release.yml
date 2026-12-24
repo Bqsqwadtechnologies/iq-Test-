@@ -1,0 +1,66 @@
+name: Release (Google Play + Amazon Appstore)
+
+# Run from the Actions tab ("Run workflow"), or push a tag like v1.0.0.
+on:
+  workflow_dispatch:
+    inputs:
+      version_name:
+        description: "Version name shown to users (e.g. 1.0.0)"
+        required: true
+        default: "1.0.0"
+  push:
+    tags: [ "v*" ]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      BQIQ_VERSION_CODE: ${{ github.run_number }}
+      BQIQ_VERSION_NAME: ${{ github.event.inputs.version_name || github.ref_name }}
+      BQIQ_KEYSTORE_PASSWORD: ${{ secrets.BQIQ_KEYSTORE_PASSWORD }}
+      BQIQ_KEY_ALIAS: ${{ secrets.BQIQ_KEY_ALIAS }}
+      BQIQ_KEY_PASSWORD: ${{ secrets.BQIQ_KEY_PASSWORD }}
+      BQIQ_SUPABASE_URL: ${{ secrets.BQIQ_SUPABASE_URL }}
+      BQIQ_SUPABASE_ANON_KEY: ${{ secrets.BQIQ_SUPABASE_ANON_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+      - name: Restore upload key
+        run: |
+          echo "${{ secrets.BQIQ_KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          echo "BQIQ_KEYSTORE_PATH=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
+      - name: Amazon app authentication key (optional until you have it)
+        env:
+          PEM: ${{ secrets.BQIQ_AMAZON_KEY_PEM }}
+        run: if [ -n "$PEM" ]; then printf '%s' "$PEM" > app/src/amazon/assets/AppstoreAuthenticationKey.pem; fi
+      - name: Clean version name
+        run: echo "BQIQ_VERSION_NAME=${BQIQ_VERSION_NAME#v}" >> "$GITHUB_ENV"
+      - name: Build signed AAB (Google Play) and APK (Amazon Appstore)
+        run: chmod +x gradlew && ./gradlew bundleGoogleRelease assembleAmazonRelease --no-daemon
+      - name: Rename outputs
+        run: |
+          mkdir -p out
+          cp app/build/outputs/bundle/googleRelease/app-google-release.aab "out/BQIQ-Tester-${BQIQ_VERSION_NAME}-${BQIQ_VERSION_CODE}-google-play.aab"
+          cp app/build/outputs/apk/amazon/release/app-amazon-release.apk "out/BQIQ-Tester-${BQIQ_VERSION_NAME}-${BQIQ_VERSION_CODE}-amazon-appstore.apk"
+          cp app/build/outputs/mapping/googleRelease/mapping.txt "out/mapping-google-${BQIQ_VERSION_CODE}.txt" || true
+          cp app/build/outputs/mapping/amazonRelease/mapping.txt "out/mapping-amazon-${BQIQ_VERSION_CODE}.txt" || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bqiq-release-${{ env.BQIQ_VERSION_NAME }}-${{ env.BQIQ_VERSION_CODE }}
+          path: out/*
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || format('v{0}-build{1}', env.BQIQ_VERSION_NAME, env.BQIQ_VERSION_CODE) }}
+          name: BQIQ Tester ${{ env.BQIQ_VERSION_NAME }} (build ${{ env.BQIQ_VERSION_CODE }})
+          body: |
+            - **Google Play:** upload the `.aab` in Play Console → Test and release → Production (or Internal testing) → Create new release.
+            - **Amazon Appstore:** upload the `.apk` in the Amazon Developer Console → App → Upload Your App File.
+          files: out/*

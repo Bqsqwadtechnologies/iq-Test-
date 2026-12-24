@@ -20,9 +20,9 @@ or add GitHub repository secrets `BQIQ_KEYSTORE_BASE64` (`base64 -w0 bqiq-releas
 
 ## 3. In-app product (required for the paywall)
 Monetize → Products → **In-app products** → Create product
-- Product ID: `result_unlock` (must match `UNLOCK_PRODUCT_ID` in `app/build.gradle.kts`)
+- Product IDs: `unlock_<testId>` (unlock_iq, unlock_eq, …)
 - Name: Unlock Result · Description: Unlock your full test result and growth plan
-- Price: USD 0.99 (or 0.49). Play converts it for other countries.
+- Now one product per test: see docs/STORE_SETUP.md (10 products, US$1.00 each).
 - Activate it.
 The app consumes the purchase, so users pay once per result they unlock.
 Add your Gmail as a **License tester** (Settings → License testing) to test purchases without being charged.
@@ -31,7 +31,7 @@ Add your Gmail as a **License tester** (Settings → License testing) to test pu
 **Short description (80):** Test your IQ, EQ, memory & mindset. Get your score and a plan to grow. 🧠
 
 **Full description:**
-How brilliant is your mind? BQIQ Tester by BQ Squad Technologies goes beyond a simple IQ quiz with seven beautifully designed assessments:
+How brilliant is your mind? BQIQ Tester by BQ Sqwad Technologies goes beyond a simple IQ quiz with seven beautifully designed assessments:
 
 • Core IQ Test: numerical, verbal, logic, pattern and spatial reasoning
 • Emotional Intelligence: real-life scenarios about empathy and self-control
@@ -48,7 +48,7 @@ New questions every attempt • Daily brain challenge • Brain tip of the day �
 BQIQ Tester is for self-reflection and entertainment and is not a clinical assessment.
 
 **Category:** Education (or Trivia)
-**Privacy policy URL:** required. Host `docs/PRIVACY_POLICY.md` publicly (for example with GitHub Pages) and paste the URL.
+**Privacy policy URL:** https://bqsqwadtechnologies.github.io/privacy-policy-/bqiq-tester.html
 
 ## 5. Graphics needed
 - App icon 512×512 PNG
