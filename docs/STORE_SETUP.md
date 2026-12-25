@@ -17,8 +17,8 @@ Everything to enter during registration, in order. Copy each value exactly.
 | Tags | Brain games, Education, Trivia, Puzzle |
 | Ads | No, the app does not contain ads |
 | Target age | 13–15, 16–17, 18 and over |
-| Upload key SHA-256 | `0C:26:9D:89:C1:C6:9A:4D:12:DF:24:20:F5:B2:A4:B2:D0:57:C0:BD:13:AE:FB:3A:69:31:C5:77:0D:14:93:8D` |
-| Upload key SHA-1 | `6C:70:E9:AE:86:E4:22:AE:CB:D8:9B:1C:4B:30:DF:53:B6:0C:76:3E` |
+| Upload key SHA-256 | `3B:95:1B:34:5A:AD:A2:A2:B6:0B:5A:56:4F:4D:7A:17:BF:B8:ED:1E:FD:AC:55:1C:EE:66:05:47:F2:3A:BE:4D` |
+| Upload key SHA-1 | `01:0D:0E:A6:87:BA:C6:40:D9:49:78:D5:A4:E0:16:E4:95:B6:84:A0` |
 
 ## Files to upload (all in `store/` or from the Release workflow)
 | What | File |
