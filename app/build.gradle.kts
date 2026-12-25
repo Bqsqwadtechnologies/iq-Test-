@@ -92,7 +92,7 @@ dependencies {
     implementation("androidx.compose.material:material-icons-extended")
     implementation("androidx.datastore:datastore-preferences:1.1.1")
     "googleImplementation"("com.android.billingclient:billing-ktx:7.1.1")
-    "amazonImplementation"("com.amazon.device:amazon-appstore-sdk:3.0.5")
+    "amazonImplementation"("com.amazon.device:amazon-appstore-sdk:3.0.9")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
     debugImplementation("androidx.compose.ui:ui-tooling")
     testImplementation("junit:junit:4.13.2")
